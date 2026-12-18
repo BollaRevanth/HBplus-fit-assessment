@@ -1,0 +1,3 @@
+# Netlify reads this file before netlify.toml. Keep the API above the SPA fallback.
+/api/* /.netlify/functions/api/:splat 200!
+/* /index.html 200

@@ -1,0 +1,12 @@
+node_modules
+dist
+.expo
+.git
+.env
+.env.*
+!.env.example
+CODE_FLOW_EXPLANATION.md
+SETUP_CHECKLIST.md
+coverage
+android
+ios

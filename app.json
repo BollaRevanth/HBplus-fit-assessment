@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "HB+ Auth Portal",
+    "slug": "hbplus-auth-app",
+    "scheme": "hbplusauth",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "fit.hbplus.authportal",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "fit.hbplus.authportal"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-web-browser"
+    ]
+  }
+}
