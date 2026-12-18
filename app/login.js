@@ -43,10 +43,10 @@ export default function Login() {
           <BrandLogo />
           <View style={styles.divider} />
           <View style={styles.intro}>
-            <Text accessibilityRole="header" style={ui.title}>Sign in to HB+</Text>
-            <Text style={ui.secondary}>Use your work Google account to open the staff portal.</Text>
+            <Text accessibilityRole="header" style={ui.title}>Sign in</Text>
+            <Text style={ui.secondary}>Sign in with your official @{config.allowedDomain} Google account.</Text>
           </View>
-          <Text style={styles.chip}>Protected @{config.allowedDomain} workspace</Text>
+          <Text style={styles.chip}>Restricted to @{config.allowedDomain} accounts</Text>
           <ErrorBanner>{message}</ErrorBanner>
           <GoogleSignInButton busy={busy} seconds={seconds} onPress={() => void signIn()} />
           <Text style={styles.note}>OAuth 2.0 PKCE · {Platform.OS === 'web' ? 'HttpOnly Cookie' : 'Encrypted Keystore'}</Text>

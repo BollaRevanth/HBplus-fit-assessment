@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "HB+ Auth Portal",
+    "name": "HB+ Portal",
     "slug": "hbplus-auth-app",
     "scheme": "hbplusauth",
     "version": "1.0.0",

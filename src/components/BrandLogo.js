@@ -3,13 +3,13 @@ import { colors, radius, space, ui } from '../theme/theme';
 
 export default function BrandLogo({ compact = false }) {
   return (
-    <View style={ui.row} accessible accessibilityLabel="HB+ Internal Staff Portal">
+    <View style={ui.row} accessible accessibilityLabel="HB+ Portal, Domain-Verified Access">
       <View style={[styles.mark, compact && styles.small]}>
         <Text style={styles.markLabel}>HB<Text style={styles.plus}>+</Text></Text>
       </View>
       <View style={styles.lockup}>
-        <Text style={styles.label}>{compact ? 'HB+ Staff Portal' : 'Internal Staff Portal'}</Text>
-        <Text style={ui.caption}>Internal Workspace</Text>
+        <Text style={styles.label}>HB+ Portal</Text>
+        <Text style={ui.caption}>Domain-Verified Access</Text>
       </View>
     </View>
   );

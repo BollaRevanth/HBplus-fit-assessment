@@ -70,15 +70,15 @@ export default function Dashboard() {
                   </View>
                 </View>
                 <View style={ui.row}>
-                  <Text style={styles.chip}>Verified @{config.allowedDomain}</Text>
+                  <Text style={styles.chip}>Authorized @{config.allowedDomain} accounts</Text>
                   <RoleBadge role={profile.role} />
                 </View>
                 <Text style={ui.caption}>Last sign-in · {profile.last_login_at ? new Date(profile.last_login_at).toLocaleString() : 'Unavailable'}</Text>
               </View>
               {profile.role === 'admin' ? <AdminPanel onChange={roleChanged} onAccessChanged={refreshRole} /> : (
                 <View style={ui.card}>
-                  <Text accessibilityRole="header" style={ui.section}>Member access</Text>
-                  <Text style={ui.secondary}>You can view your profile and session details. Administrators manage staff roles and review access activity.</Text>
+                  <Text accessibilityRole="header" style={ui.section}>Standard User Access</Text>
+                  <Text style={ui.secondary}>You can view your profile and session details. Administrators manage user roles and review access activity.</Text>
                 </View>
               )}
             </View>

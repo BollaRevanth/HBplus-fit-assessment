@@ -16,7 +16,7 @@ export default function AdminPanel({ onChange, onAccessChanged }) {
     try {
       setProfiles(await authService.profiles());
     } catch (failure) {
-      setError('The team directory is unavailable.');
+      setError('The user directory is unavailable.');
       if ([401, 403].includes(failure.status) || failure.code === 'forbidden') onAccessChanged();
     }
   }
@@ -40,7 +40,7 @@ export default function AdminPanel({ onChange, onAccessChanged }) {
     } catch (failure) {
       setProfiles(previous);
       setError(failure.code === 'last_admin'
-        ? 'The last admin must keep their role. Promote another team member first.'
+        ? 'The last admin must keep their role. Promote another user first.'
         : 'The role change failed. Please try again.');
       if ([401, 403].includes(failure.status) || failure.code === 'forbidden') onAccessChanged();
     } finally {
@@ -50,12 +50,12 @@ export default function AdminPanel({ onChange, onAccessChanged }) {
 
   return (
     <View style={ui.card}>
-      <Text accessibilityRole="header" style={ui.section}>Team directory</Text>
+      <Text accessibilityRole="header" style={ui.section}>User Directory</Text>
       <ErrorBanner>{error}</ErrorBanner>
       {notice && <Text accessibilityLiveRegion="polite" style={ui.secondary}>{notice}</Text>}
       {!profiles && !error && <ActivityIndicator color={colors.brand} />}
       {!profiles && error && <Pressable accessibilityRole="button" onPress={load}><Text style={styles.action}>Reload directory</Text></Pressable>}
-      {profiles?.length === 0 && <Text style={ui.secondary}>No staff profiles yet.</Text>}
+      {profiles?.length === 0 && <Text style={ui.secondary}>No user profiles yet.</Text>}
       {profiles?.map(profile => (
         <View key={profile.id} style={styles.entry}>
           <View style={styles.identity}>

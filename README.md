@@ -1,6 +1,6 @@
-# HB+ Auth Portal
+# HB+ Portal
 
-I built a small staff portal for the HB+ IT internship assessment. The same JavaScript screens run in a browser and in Expo builds for Android and iOS. Signing in requires a verified work Google account. The dashboard shows the signed-in profile and session status. Administrators can also change staff roles and review access activity.
+I built HB+ Portal for the HB+ IT internship assessment. The same JavaScript screens run in a browser and in Expo builds for Android and iOS. Anyone with a verified Google account on the configured domain can sign in. The default domain is `hbplus.fit`. The dashboard shows your profile and session status. Administrators can change user roles and review access activity.
 
 ```mermaid
 flowchart LR
@@ -56,11 +56,11 @@ The database hook checks the normalized address before creating a first-time acc
 
 On web, the BFF ties a short-lived signed cookie to the callback state and PKCE verifier. It exchanges the code and writes access and refresh cookies. The browser sends them automatically, and the BFF returns the profile and display-safe JWT metadata. Both browser storage areas stay empty. The BFF verifies asymmetric signatures against JWKS, checks the authenticated user and confirms that the session still exists. Legacy HS256 uses Supabase Auth to validate the token. Native uses Supabase’s PKCE client and stores authenticated ciphertext in AsyncStorage with its key in Keychain or Keystore. [Supabase PKCE](https://supabase.com/docs/guides/auth/sessions/pkce-flow) · [Supabase signing keys](https://supabase.com/docs/guides/auth/signing-keys)
 
-The profile row is the source of roles. PostgreSQL policies limit members to their own profile. A trigger serializes role changes, protects the last administrator, and records changes in the same transaction. The signup hook records masked rejection events using the hook role’s grants. The BFF also emits masked warnings and revokes sessions when existing accounts are blocked.
+The profile row is the source of roles. PostgreSQL policies limit standard users to their own profile. A trigger serializes role changes, protects the last administrator, and records changes in the same transaction. The signup hook records masked rejection events using the hook role’s grants. The BFF also emits masked warnings and revokes sessions when existing accounts are blocked.
 
 Five domain rejections within two minutes start a 30-second cooldown. The web counter is signed and held in a cookie, and native records it on the device. Both counters can be reset by clearing client state. Express also limits API traffic per IP. Its in-memory limits reset at Netlify cold starts and are per instance, so configure Supabase Auth’s own rate limits as well. The Express deployment assumes one trusted proxy in front of the application. [Supabase Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits)
 
-### Review without a staff email
+### Review without an @hbplus.fit account
 
 First try a Gmail account against the default setup. The expected message is **Access restricted. Please login using your official domain email.** For a successful test, use a separate Supabase project, activate `gmail.com` using the snippet in `schema.sql`, and set both `ALLOWED_DOMAIN` and `EXPO_PUBLIC_ALLOWED_DOMAIN` to `gmail.com`. Restart the server and Expo or rebuild the web export. Add the account as a Google test user if the OAuth app is in testing mode. Remove the temporary database domain and restore both variables to `hbplus.fit` before any production build.
 
