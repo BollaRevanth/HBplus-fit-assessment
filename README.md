@@ -108,9 +108,3 @@ npx expo export --platform web
 ```
 
 For a live check, try a direct logged-out visit to `/dashboard`, cancel a Google login, exercise the five-attempt cooldown, and test both roles. In DevTools, confirm that Local Storage and Session Storage are empty and that `hb_at` and `hb_rt` are HttpOnly, Secure on HTTPS, and SameSite=Lax. Sign out and revisit `/dashboard` to verify the guard.
-
-## Screenshots
-
-- Login error — `docs/screenshots/login-error.png`
-- Dashboard — `docs/screenshots/dashboard.png`
-- DevTools cookies — `docs/screenshots/devtools-cookies.png`
