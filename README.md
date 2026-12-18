@@ -14,13 +14,27 @@ flowchart LR
   Hook --> DB
 ```
 
-| Choice | Why I used it |
-| --- | --- |
-| Expo Router and React Native Web | One route tree and layout library for the web and both native apps. |
-| Express and `serverless-http` | The browser API stays the same on Netlify and a regular Node host. Express owns the cookies and the OAuth code exchange. |
-| Supabase Auth and PostgreSQL | Google sign-in, PKCE, JWKS, a signup hook, and database policies that apply even to direct API calls. |
-| SecureStore and AsyncStorage | The native session can exceed what device key storage accepts as a single value. The app encrypts the session and keeps the key on the device. |
-| Jest and Supertest | I can exercise the redirect, cookies, JWT verification and role checks without a Google client or a live database. |
+| Choice                           | Why I used it                                                                                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Expo Router and React Native Web | One route tree and layout library for the web and both native apps.                                                                            |
+| Express and `serverless-http`    | The browser API stays the same on Netlify and a regular Node host. Express owns the cookies and the OAuth code exchange.                       |
+| Supabase Auth and PostgreSQL     | Google sign-in, PKCE, JWKS, a signup hook, and database policies that apply even to direct API calls.                                          |
+| SecureStore and AsyncStorage     | The native session can exceed what device key storage accepts as a single value. The app encrypts the session and keeps the key on the device. |
+| Jest and Supertest               | I can exercise the redirect, cookies, JWT verification and role checks without a Google client or a live database.                             |
+
+## Screenshots
+
+### Blocked Non-Domain Sign-In (`@gmail.com`)
+
+With domain restriction locked to `@hbplus.fit`, personal Google accounts are rejected by the Supabase `before_user_created` Auth Hook and redirected back with the required error message.
+
+![HB+ Portal login screen showing the domain restriction error message](docs/screenshots/login-error.png)
+
+### Protected Dashboard & Admin View (Local Test Pass)
+
+Captured locally by temporarily switching `ALLOWED_DOMAIN` and `public.allowed_email_domains` to `gmail.com` to verify the protected Dashboard, `ES256` / `HttpOnly` cookie session metadata, Admin User Directory, and masked Access Audit Log before locking the app back to `hbplus.fit`.
+
+![HB+ Portal dashboard with profile, session security status, User Directory, and masked access audit log](docs/screenshots/dashboard.png)
 
 ## Run locally
 
@@ -72,14 +86,14 @@ First try a Gmail account against the default setup. The expected message is **A
 
 ## Project layout
 
-| Path | Contents |
-| --- | --- |
-| `app/` | Router screens, native callback route and protected layout. |
-| `src/` | Shared UI, auth context, theme and platform-specific adapters. |
-| `server/` and `netlify/functions/` | Express API, standalone entry and Netlify adapter. |
-| `supabase/schema.sql` | Tables, Google signup hook, policies, and role protection. |
-| `public/` | Static-host fallback and response headers. |
-| `__tests__/` | Validation, cooldown, masking and API tests. |
+| Path                               | Contents                                                       |
+| ---------------------------------- | -------------------------------------------------------------- |
+| `app/`                             | Router screens, native callback route and protected layout.    |
+| `src/`                             | Shared UI, auth context, theme and platform-specific adapters. |
+| `server/` and `netlify/functions/` | Express API, standalone entry and Netlify adapter.             |
+| `supabase/schema.sql`              | Tables, Google signup hook, policies, and role protection.     |
+| `public/`                          | Static-host fallback and response headers.                     |
+| `__tests__/`                       | Validation, cooldown, masking and API tests.                   |
 
 ## Checks
 

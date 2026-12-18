@@ -46,11 +46,11 @@ export default function Dashboard() {
         <View style={styles.container}>
           <View style={styles.header}>
             <BrandLogo compact />
-            <View style={ui.row}>
+            <View style={styles.headerActions}>
               <Text style={styles.chip}>{platformLabels[platform]}</Text>
               <Pressable accessibilityRole="button" accessibilityState={{ busy, disabled: busy }} disabled={busy} onPress={logout} style={styles.logout}>
                 {busy && <ActivityIndicator color={colors.brand} />}
-                <Text style={styles.logoutLabel}>{busy ? 'Signing out…' : 'Sign out'}</Text>
+                <Text numberOfLines={1} style={styles.logoutLabel}>{busy ? 'Signing out…' : 'Sign out'}</Text>
               </Pressable>
             </View>
           </View>
@@ -94,10 +94,15 @@ export default function Dashboard() {
 }
 
 const styles = StyleSheet.create({
-  viewport: { alignItems: 'center', padding: space.md, paddingBottom: space.xl, flexGrow: 1 },
-  container: { width: '100%', maxWidth: 1180, gap: space.lg },
+  viewport: { alignItems: 'center', paddingTop: space.md, paddingBottom: space.xl, flexGrow: 1 },
+  container: { width: '100%', maxWidth: 1180 + 2 * space.md, paddingHorizontal: space.md, gap: space.lg },
   header: { ...ui.row, justifyContent: 'space-between', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: space.md },
-  logout: { ...ui.row, borderRadius: radius.sm, minHeight: 40, justifyContent: 'center', paddingHorizontal: space.sm, borderWidth: 1, borderColor: colors.border },
+  headerActions: { ...ui.row, maxWidth: '100%' },
+  logout: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+    gap: space.xs, minHeight: 40, paddingHorizontal: space.sm,
+    borderWidth: 1, borderColor: colors.border, borderRadius: radius.sm,
+  },
   logoutLabel: { color: colors.brand, fontWeight: '700', fontSize: 14 },
   chip: { ...ui.caption, color: colors.deep, fontWeight: '700', backgroundColor: colors.tint, borderRadius: radius.pill, paddingVertical: 5, paddingHorizontal: 9, overflow: 'hidden' },
   grid: { gap: space.md },

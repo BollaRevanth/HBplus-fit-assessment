@@ -52,9 +52,9 @@ export default function AdminPanel({ onChange, onAccessChanged }) {
     <View style={ui.card}>
       <Text accessibilityRole="header" style={ui.section}>User Directory</Text>
       <ErrorBanner>{error}</ErrorBanner>
-      {notice && <Text accessibilityLiveRegion="polite" style={ui.secondary}>{notice}</Text>}
+      {Boolean(notice) && <Text accessibilityLiveRegion="polite" style={ui.secondary}>{notice}</Text>}
       {!profiles && !error && <ActivityIndicator color={colors.brand} />}
-      {!profiles && error && <Pressable accessibilityRole="button" onPress={load}><Text style={styles.action}>Reload directory</Text></Pressable>}
+      {!profiles && Boolean(error) && <Pressable accessibilityRole="button" onPress={load}><Text style={styles.action}>Reload directory</Text></Pressable>}
       {profiles?.length === 0 && <Text style={ui.secondary}>No user profiles yet.</Text>}
       {profiles?.map(profile => (
         <View key={profile.id} style={styles.entry}>
