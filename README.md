@@ -2,6 +2,10 @@
 
 I built HB+ Portal for the HB+ IT internship assessment. The same JavaScript screens run in a browser and in Expo builds for Android and iOS. Anyone with a verified Google account on the configured domain can sign in. The default domain is `hbplus.fit`. The dashboard shows your profile and session status. Administrators can change user roles and review access activity.
 
+## Live Demo
+- **Web App:** https://hb-plus-fit.netlify.app
+- **Privacy Policy:** https://hb-plus-fit.netlify.app/privacy.html
+
 ```mermaid
 flowchart LR
   Web["Browser · Expo Router"] -->|"HttpOnly cookies"| BFF["Express BFF"]
