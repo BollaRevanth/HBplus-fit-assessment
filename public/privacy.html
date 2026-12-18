@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — HB+ Portal</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f7f7;
+      color: #162426;
+      margin: 0;
+      padding: 40px 16px;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8e8;
+      border-radius: 14px;
+      padding: 32px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    h2 { margin: 24px 0 8px; font-size: 17px; }
+    p, li { color: #394b4e; font-size: 15px; }
+    .meta { color: #647477; font-size: 13px; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">HB+ Portal · Last updated: December 19, 2026</p>
+
+    <p>HB+ Portal is a domain-restricted authentication portal for authorized <strong>@hbplus.fit</strong> Google accounts.</p>
+
+    <h2>Information We Access</h2>
+    <p>When you sign in with Google OAuth (<code>openid</code>, <code>email</code>, and <code>profile</code> scopes), the application processes only:</p>
+    <ul>
+      <li>Your Google email address (to verify domain eligibility)</li>
+      <li>Your display name</li>
+      <li>Your profile avatar URL</li>
+    </ul>
+
+    <h2>How We Use This Information</h2>
+    <ul>
+      <li>Enforce <code>@hbplus.fit</code> domain-restricted sign-in</li>
+      <li>Create and manage authenticated sessions using <code>HttpOnly</code> cookies (no browser <code>localStorage</code>)</li>
+      <li>Maintain user profile roles inside the protected dashboard</li>
+      <li>Record masked authentication events (such as sign-in and blocked-domain attempts) for security auditing</li>
+    </ul>
+
+    <h2>Storage &amp; Data Sharing</h2>
+    <p>Authentication and database records are stored via Supabase (PostgreSQL, <code>eu-west-1</code>), and the web app is hosted on Netlify. User data is not sold, rented, or used for advertising.</p>
+
+    <h2>Data Deletion &amp; Contact</h2>
+    <p>To request deletion of your profile or ask questions about this policy, contact <a href="mailto:revanthbolla2948@gmail.com">revanthbolla2948@gmail.com</a>.</p>
+  </main>
+</body>
+</html>
