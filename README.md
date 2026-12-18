@@ -7,7 +7,7 @@ I built HB+ Portal for the HB+ IT internship assessment. The same JavaScript scr
 - **Privacy Policy:** https://hb-plus-fit.netlify.app/privacy.html
 
 ```mermaid
-flowchart LR
+flowchart TB
   Web["Browser · Expo Router"] -->|"HttpOnly cookies"| BFF["Express BFF"]
   BFF -->|"PKCE / user JWT"| Auth["Supabase Auth"]
   Native["Android / iOS · Expo Router"] -->|"PKCE / encrypted device storage"| Auth
@@ -90,14 +90,15 @@ First try a Gmail account against the default setup. The expected message is **A
 
 ## Project layout
 
-| Path                               | Contents                                                       |
-| ---------------------------------- | -------------------------------------------------------------- |
-| `app/`                             | Router screens, native callback route and protected layout.    |
-| `src/`                             | Shared UI, auth context, theme and platform-specific adapters. |
-| `server/` and `netlify/functions/` | Express API, standalone entry and Netlify adapter.             |
-| `supabase/schema.sql`              | Tables, Google signup hook, policies, and role protection.     |
-| `public/`                          | Static-host fallback and response headers.                     |
-| `__tests__/`                       | Validation, cooldown, masking and API tests.                   |
+| Path                               | Contents                                                        |
+| ---------------------------------- | --------------------------------------------------------------- |
+| `app/`                             | Router screens, native callback route and protected layout.     |
+| `src/`                             | Shared UI, auth context, theme and platform-specific adapters.  |
+| `server/` and `netlify/functions/` | Express API, standalone entry and Netlify adapter.              |
+| `supabase/schema.sql`              | Tables, Google signup hook, policies, and role protection.      |
+| `public/`                          | Static-host fallback, response headers, and `privacy.html`.     |
+| `docs/screenshots/`                | Screenshots displayed in this README.                           |
+| `__tests__/`                       | Validation, cooldown, masking and API tests.                    |
 
 ## Checks
 
